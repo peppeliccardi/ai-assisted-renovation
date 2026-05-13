@@ -1,0 +1,49 @@
+2026-05-12 12:58:02,227 [INFO] pipeline — Step 1 — classifying PDF: input/DOC_1832852116.pdf
+2026-05-12 12:58:41,412 [INFO] pipeline — Step 1 — classifying PDF: input/DOC_1832852116.pdf
+2026-05-12 12:58:43,134 [INFO] pipeline.step1_classify — Classification: raster (path elements: 18, confidence: medium)
+2026-05-12 12:58:43,136 [INFO] pipeline — Step 2 — raster extraction
+2026-05-12 12:58:52,405 [INFO] pipeline.step2_extract_raster — Raster source: 2483x3512 px
+2026-05-12 12:58:52,457 [INFO] pipeline.step2_extract_raster — HoughLinesP detected 1695 segments
+2026-05-12 12:58:52,902 [INFO] pipeline.step2_extract_raster — After snap+merge: 685 line segments
+2026-05-12 12:58:52,904 [WARNING] pipeline.step2_extract_raster — pytesseract not installed — skipping OCR text extraction
+2026-05-12 12:58:52,905 [INFO] pipeline — Step 3 — semantic reconstruction
+2026-05-12 12:58:52,917 [INFO] pipeline.step3_semantic — Detected 150 walls
+2026-05-12 12:58:52,929 [INFO] pipeline.step3_semantic — Detected 755 openings (362 doors, 167 windows, 226 unknown)
+2026-05-12 12:58:52,931 [INFO] pipeline — Step 4 — inferring scale
+2026-05-12 12:58:52,933 [INFO] pipeline.step4_scale — Scale from wall thickness: 117.81 px/m (confidence: medium)
+2026-05-12 12:58:52,933 [INFO] pipeline — Step 5 — normalizing geometry
+2026-05-12 12:58:52,935 [INFO] pipeline.step5_normalize — Normalized 150 walls to meters
+2026-05-12 12:58:52,936 [INFO] pipeline.step5_normalize — Normalized 362 doors and 167 windows
+2026-05-12 12:58:52,941 [WARNING] pipeline.step5_normalize — 246 isolated wall endpoints (may be exterior wall termini — verify scale): [('w0', 'start'), ('w0', 'end'), ('w1', 'start'), ('w1', 'end'), ('w2', 'start')]
+2026-05-12 12:58:52,941 [INFO] pipeline.step5_normalize — geometry.json written: 150 walls, 362 doors, 167 windows
+2026-05-12 12:58:52,942 [INFO] pipeline — Step 6 — room reconstruction
+2026-05-12 12:58:53,725 [INFO] pipeline.step6_rooms — polygonize found 1 candidate polygons
+2026-05-12 12:58:53,725 [INFO] pipeline.step6_rooms — 0 rooms after filtering (area >= 0.5 sqm)
+2026-05-12 12:58:53,726 [INFO] pipeline.step6_rooms — Room reconstruction complete: 0 rooms, adjacency pairs: 0
+2026-05-12 12:58:53,726 [INFO] pipeline — Step 7 — 3D reconstruction
+2026-05-12 12:59:01,299 [INFO] pipeline.step7_reconstruct3d — manifold3d available — door/window openings will be cut
+2026-05-12 12:59:01,529 [INFO] pipeline.step7_reconstruct3d — Created 150 wall meshes
+2026-05-12 12:59:01,535 [INFO] pipeline.step7_reconstruct3d — GLB exported: exports/model.glb (94488 bytes)
+2026-05-12 12:59:01,543 [INFO] pipeline.step7_reconstruct3d — OBJ exported: exports/model.obj
+2026-05-12 12:59:01,543 [INFO] pipeline — Step 8 — exporting
+2026-05-12 12:59:01,990 [INFO] ezdxf — cannot load OS/2 table of font 'LastResort.otf'
+2026-05-12 12:59:02,045 [INFO] ezdxf — cannot load OS/2 table of font 'Courier.ttc'
+2026-05-12 12:59:02,181 [INFO] ezdxf — cannot load OS/2 table of font 'AppleGothic.ttf'
+2026-05-12 12:59:02,291 [INFO] ezdxf — cannot load OS/2 table of font 'AppleMyungjo.ttf'
+2026-05-12 12:59:02,952 [INFO] pipeline.step8_export — SVG exported: exports/model.svg
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_COLOR dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_GROUP dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_LAYOUT dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_MATERIAL dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_MLEADERSTYLE dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_MLINESTYLE dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_PLOTSETTINGS dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_PLOTSTYLENAME dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_SCALELIST dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_TABLESTYLE dictionary
+2026-05-12 12:59:02,953 [INFO] ezdxf — creating ACAD_VISUALSTYLE dictionary
+2026-05-12 12:59:02,967 [INFO] ezdxf — did not write header var $INTERFEREOBJVS, value is None.
+2026-05-12 12:59:02,967 [INFO] ezdxf — did not write header var $INTERFEREVPVS, value is None.
+2026-05-12 12:59:02,991 [INFO] pipeline.step8_export — DXF exported: exports/model.dxf
+2026-05-12 12:59:02,992 [INFO] pipeline.step8_export — Three.js scene.json exported: exports/scene.json
+2026-05-12 12:59:02,992 [INFO] pipeline — Pipeline complete. Outputs in: exports

@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Pipeline intermediate outputs (large/generated)
+extracted/
+semantic/
+exports/
+renders/
+
+# Keep input samples
+!samples/
+
+input/
